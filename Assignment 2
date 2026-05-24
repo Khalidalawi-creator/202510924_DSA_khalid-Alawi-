@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+void calculateResults(string name, double m1, double m2, double m3) {
+    double total = m1 + m2 + m3;
+    double average = total / 3.0;
+    
+    
+    string status = (average >= 50) ? "PASS" : "FAIL";
+
+    cout << "\n--- Results for " << name << " ---" << endl;
+    cout << "Total Marks: " << total << endl;
+    cout << "Average: " << average << endl;
+    cout << "Status: " << status << endl;
+}
+
+int main() {
+    string name, choice;
+    double m1, m2, m3;
+
+    while (true) {
+        cout << "\nEnter student name: ";
+        cin >> name;
+
+        cout << "Enter marks for 3 subjects: ";
+        cin >> m1 >> m2 >> m3;
+
+        
+        calculateResults(name, m1, m2, m3);
+
+        
+        cout << "\nDo you want to enter another student? (y/n): ";
+        cin >> choice;
+
+        if (choice == "n" || choice == "N") {
+            cout << "Program exited successfully." << endl;
+            break;
+        }
+    }
+
+    return 0;
+}
